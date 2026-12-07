@@ -1,10 +1,10 @@
 # homebrew-aiuse
 
-Homebrew tap for [`aiuse`](https://github.com/djbclark/aiuse).
+Homebrew tap for [`aiuse`](https://github.com/frdminc/aiuse).
 
 ```bash
-brew tap djbclark/aiuse
-brew trust djbclark/aiuse
+brew tap frdminc/aiuse
+brew trust frdminc/aiuse
 brew install aiuse
 ```
 

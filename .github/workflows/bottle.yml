@@ -23,19 +23,19 @@ jobs:
 
       - name: Tap this repository
         run: |
-          mkdir -p "$(dirname "$(brew --repository djbclark/aiuse)")"
-          ln -s "$GITHUB_WORKSPACE" "$(brew --repository djbclark/aiuse)"
+          mkdir -p "$(dirname "$(brew --repository frdminc/aiuse)")"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository frdminc/aiuse)"
 
       - name: Build bottle
         run: |
-          brew install --build-bottle "djbclark/aiuse/$FORMULA"
-          brew bottle --json --only-json-tab "djbclark/aiuse/$FORMULA"
+          brew install --build-bottle "frdminc/aiuse/$FORMULA"
+          brew bottle --json --only-json-tab "frdminc/aiuse/$FORMULA"
 
       - name: Upload bottle to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(brew info --json=v2 "djbclark/aiuse/$FORMULA" | jq -r '.formulae[0].versions.stable')"
+          VERSION="$(brew info --json=v2 "frdminc/aiuse/$FORMULA" | jq -r '.formulae[0].versions.stable')"
           TAG="v$VERSION"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "aiuse $VERSION" --notes "Bottles for aiuse $VERSION"
